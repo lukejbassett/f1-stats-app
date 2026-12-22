@@ -13,7 +13,7 @@ export function driverMap(api: RawDriver): Driver {
     nationality: api.nationality,
   };
 }
-export function DriverStandingsMap(api: RawDriverStandings): DriverStandings {
+export function driverStandingsMap(api: RawDriverStandings): DriverStandings {
   return {
     position: Number(api.position),
     points: Number(api.points),
