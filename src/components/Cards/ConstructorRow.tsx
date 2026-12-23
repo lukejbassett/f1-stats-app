@@ -29,8 +29,8 @@ export function ConstructorRow({
           <span>{name}</span>
         </div>
       </td>
-      <td>
-        <div>
+      <td className="hidden py-4 sm:table-cell">
+        <div className="flex items-center gap-2">
           {flagCode && (
             <span className={`fi fis fi-${flagCode} rounded-full`} />
           )}
