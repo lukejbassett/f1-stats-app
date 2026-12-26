@@ -3,7 +3,7 @@ import { DriverStandings } from "../components/Tables/DriverStandings";
 import { SeasonController } from "../components/SeasonController";
 import { useState } from "react";
 
-// switch between tables id value
+// switch between tables id value (the tab)
 type TabId = "drivers" | "teams";
 const tabs: { id: TabId; label: string }[] = [
   { id: "drivers", label: "Drivers" },
@@ -12,7 +12,10 @@ const tabs: { id: TabId; label: string }[] = [
 
 export function Standings() {
   const currentYear = new Date().getFullYear();
-  const seasons = Array.from({ length: 77 }, (_, i) => currentYear - i);
+  const seasons = Array.from(
+    { length: currentYear - 1949 },
+    (_, i) => currentYear - i,
+  );
 
   const [tab, setTab] = useState<TabId>("drivers");
   const [season, setSeason] = useState<number>(currentYear);
@@ -40,7 +43,6 @@ export function Standings() {
               ? "Drivers' Standings"
               : "Constructors' Standings"}
           </h1>
-
           {tab === "drivers" ? (
             <DriverStandings season={season} />
           ) : (
